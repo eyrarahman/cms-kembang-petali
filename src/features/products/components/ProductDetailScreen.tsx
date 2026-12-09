@@ -8,12 +8,14 @@ import { ProductDetailBackButton } from "./ProductDetailBackButton";
 
 type ProductDetailScreenProps = {
     product: Product;
+    productUrl: string;
 };
 
 
 
 export async function ProductDetailScreen({
     product,
+    productUrl,
 }: ProductDetailScreenProps) {
     const settings =
         await getBusinessSettings();
@@ -21,7 +23,7 @@ export async function ProductDetailScreen({
     const whatsappMessage =
         `Hi ${settings.businessName}, saya berminat dengan ${product.name} ` +
         `(RM ${product.price.toFixed(2)}). ` +
-        `Boleh saya tahu availability?`;
+        `Boleh saya tahu availability?\n\n${productUrl}`;
 
     const whatsappUrl =
         settings.whatsappNumber
