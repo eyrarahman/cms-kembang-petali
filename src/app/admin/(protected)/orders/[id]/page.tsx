@@ -14,8 +14,7 @@ export default async function OrderDetailPage({
 }: OrderDetailPageProps) {
     const { id } = await params;
 
-    const order =
-        await getOrderById(id);
+    const order = await getOrderById(id);
 
     if (!order) {
         notFound();

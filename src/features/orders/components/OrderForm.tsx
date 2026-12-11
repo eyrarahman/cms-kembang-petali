@@ -670,12 +670,12 @@ export function OrderForm({
                     `/admin/orders/${order.id}`
                 );
             } else {
-                await createOrder(
+                const createdOrder = await createOrder(
                     formData
                 );
 
                 router.push(
-                    "/admin/orders"
+                    `/admin/orders/${createdOrder.id}`
                 );
             }
 

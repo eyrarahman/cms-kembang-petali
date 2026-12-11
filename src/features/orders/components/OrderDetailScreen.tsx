@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { OrderDetail } from "../types/order.types";
 import { CancelOrderButton } from "./CancelOrderButton";
+import { ViewReceiptButton } from "../receipts/ViewReceiptButton";
 
 type OrderDetailScreenProps = {
     order: OrderDetail;
@@ -64,6 +65,19 @@ export function OrderDetailScreen({
                     </div>
 
                     <div className="flex flex-wrap gap-3">
+                        <ViewReceiptButton receipt={{
+                            reference: order.orderCode,
+                            orderDate: order.createdAt,
+                            customer: order.customerName,
+                            phone: order.customerPhone,
+                            items: order.items.map((item) => ({
+                                name: item.itemName,
+                                quantity: item.quantity,
+                                unitPrice: item.unitPrice,
+                                lineTotal: item.lineTotal,
+                            })),
+                            total: order.totalAmount,
+                        }} />
                         {order.status !==
                             "cancelled" &&
                             order.status !==

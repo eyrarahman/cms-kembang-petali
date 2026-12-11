@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatRM } from "@/features/checkout/format";
 import { pickupLocation, type DeliveryMethod, type RequestedMethod } from "@/features/checkout/fulfillment";
+import { ViewReceiptButton } from "@/features/orders/receipts/ViewReceiptButton";
 import { DeliveryForm } from "../DeliveryForm";
 import { PaymentForm, type PaymentStatus } from "../PaymentForm";
 import { ReviewButtons } from "../ReviewButtons";
 
 type CatalogOrder = {
     id: string;
+    created_at: string;
     customer_name: string;
     whatsapp_phone: string;
     delivery_date: string;
@@ -32,7 +34,7 @@ export default async function CatalogOrderPage({ params }: { params: Promise<{ i
     const supabase = await createClient();
     const { data: order, error } = await supabase
         .from("catalog_orders")
-        .select("id, customer_name, whatsapp_phone, delivery_date, requested_method, delivery_method, tracking_value, items, total, status, payment_status, amount_paid")
+        .select("id, created_at, customer_name, whatsapp_phone, delivery_date, requested_method, delivery_method, tracking_value, items, total, status, payment_status, amount_paid")
         .eq("id", id)
         .maybeSingle<CatalogOrder>();
 
@@ -41,7 +43,22 @@ export default async function CatalogOrderPage({ params }: { params: Promise<{ i
 
     return (
         <main className="mx-auto max-w-5xl space-y-5 px-4 pb-8 pt-20 sm:px-8 md:pt-8">
-            <Link href="/admin/catalog-orders" className="text-sm font-medium text-rose-700 hover:underline">Back to catalog orders</Link>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <Link href="/admin/catalog-orders" className="text-sm font-medium text-rose-700 hover:underline">Back to catalog orders</Link>
+                <ViewReceiptButton receipt={{
+                    reference: order.id,
+                    orderDate: order.created_at,
+                    customer: order.customer_name,
+                    phone: order.whatsapp_phone,
+                    items: order.items.map((item) => ({
+                        name: item.name,
+                        quantity: item.quantity,
+                        unitPrice: item.unit_price,
+                        lineTotal: Math.round(item.unit_price * 100) * item.quantity / 100,
+                    })),
+                    total: order.total,
+                }} />
+            </div>
             <article className="rounded-2xl border border-rose-100 bg-white p-5">
                 <header className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-xl font-semibold">{order.customer_name}</h2>
