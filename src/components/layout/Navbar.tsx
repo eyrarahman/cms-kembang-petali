@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
+import { CartLink } from "@/features/checkout/cart";
 
 type NavbarProps = {
     businessName: string;
@@ -27,7 +28,7 @@ export function Navbar({
                     : "border-b border-rose-100 bg-white"
             }
         >
-            <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+            <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-4">
                 <Link
                     href="/"
                     className={`${dancingScript.className} text-3xl font-bold transition ${isHero
@@ -39,7 +40,7 @@ export function Navbar({
                 </Link>
 
                 <div
-                    className={`flex items-center gap-6 text-sm font-medium ${isHero
+                    className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium sm:gap-x-6 ${isHero
                         ? "text-rose-100"
                         : "text-gray-700"
                         }`}
@@ -87,6 +88,7 @@ export function Navbar({
                     >
                         Contact
                     </Link>
+                    <CartLink />
                 </div>
             </nav>
         </header>

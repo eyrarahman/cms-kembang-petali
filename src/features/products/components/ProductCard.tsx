@@ -2,6 +2,7 @@ import { Product } from "../types/product.types";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
+import { AddToCartButton } from "@/features/checkout/cart";
 
 type ProductCardProps = {
     product: Product;
@@ -67,6 +68,9 @@ export function ProductCard({
                             View
                         </Button>
                     </Link>
+                </div>
+                <div className="mt-2 sm:mt-4">
+                    <AddToCartButton product={{ id: product.id, name: product.name, status: product.status }} />
                 </div>
             </div>
         </article>

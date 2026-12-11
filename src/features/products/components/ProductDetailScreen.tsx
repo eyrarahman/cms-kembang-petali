@@ -5,6 +5,7 @@ import { getBusinessSettings } from "@/features/settings/services/settings.servi
 import { createWhatsappUrl } from "@/features/settings/utils/whatsapp.utils";
 import { ProductImageGallery } from "./ProductImageGallery";
 import { ProductDetailBackButton } from "./ProductDetailBackButton";
+import { AddToCartButton, CartLink } from "@/features/checkout/cart";
 
 type ProductDetailScreenProps = {
     product: Product;
@@ -118,7 +119,12 @@ export async function ProductDetailScreen({
                                 </div>
                             )}
 
-                        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                        <div className="mt-8 flex items-center gap-4">
+                            <AddToCartButton product={{ id: product.id, name: product.name, status: product.status }} />
+                            <CartLink />
+                        </div>
+
+                        <div className="mt-4 flex flex-col gap-4 sm:flex-row">
                             {whatsappUrl ? (
                                 <a
                                     href={whatsappUrl}

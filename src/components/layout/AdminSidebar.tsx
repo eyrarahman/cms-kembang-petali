@@ -13,6 +13,7 @@ const menuItems = [
     { name: "Materials", href: "/admin/materials" },
     { name: "Product Recipes", href: "/admin/recipes" },
     { name: "Orders", href: "/admin/orders" },
+    { name: "Catalog Orders", href: "/admin/catalog-orders" },
     { name: "Calendar", href: "/admin/calendar" },
     { name: "Customers", href: "/admin/customers" },
     { name: "Capacity", href: "/admin/capacity" },
