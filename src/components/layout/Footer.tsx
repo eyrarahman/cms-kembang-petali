@@ -216,6 +216,9 @@ export async function Footer() {
                                     </span>
                                 </a>
                             )}
+                            <p className="pl-8">
+                                SSM: AS0524612-M
+                            </p>
                         </div>
                         {/* VISITOR COUNTER */}
                         <VisitorCounter />

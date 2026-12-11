@@ -3,6 +3,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { normalizeWhatsAppPhone, type RequestedMethod } from "./fulfillment";
+import { notifyBusinessOfCatalogOrder } from "./order-whatsapp";
 
 export async function submitCatalogOrder(input: {
     id: string;
@@ -36,5 +37,11 @@ export async function submitCatalogOrder(input: {
         return { error: error.code === "P0001" ? error.message : "Your order could not be submitted. Please try again." };
     }
 
-    return { id: data as string };
+    const orderId = data as string;
+    try {
+        await notifyBusinessOfCatalogOrder(orderId);
+    } catch (error) {
+        console.error("Catalog order saved but WhatsApp notification failed.", orderId, error instanceof Error ? error.message : "Unknown error");
+    }
+    return { id: orderId };
 }
